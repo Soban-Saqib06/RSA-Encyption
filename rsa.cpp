@@ -1,6 +1,9 @@
 #include <iostream>
 #include <vector>
-#include <cassert>
+#include <stdexcept>
+#include <string> 
+#include  <algorithm> 
+#include <cctype>
 
 using namespace std;
 
@@ -44,8 +47,8 @@ uint64 gcd(uint64 a, uint64 b)
     if (!b)
         return a;
 
-    int x = max(a, b);
-    int m = min(a, b);
+    uint64 x = max(a, b);
+    uint64 m = min(a, b);
 
     return gcd(m, (x % m));
 }
