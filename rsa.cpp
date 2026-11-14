@@ -124,7 +124,9 @@ uint64 decrypt(uint64 C, uint64 n, uint64 d){
     return mod_exp(C , d, n);
 }
 
-int block_size(uint64 n);
+int block_size(uint64 n){
+    
+};
 std::string encrypt_text(const std::string &text, uint64 n, uint64 e); // B8
 std::string decrypt_text(const std::string &blocks, uint64 n, uint64 d); // B8
 
