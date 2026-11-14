@@ -195,13 +195,46 @@ std::string encrypt_text(const std::string &text, uint64 n, uint64 e) // B8
     }
     return Result;
 }
+
 std::string decrypt_text(const std::string &blocks, uint64 n, uint64 d) // B8
 {
-    
+    int k = block_size(n);
+    uint64 num = 0;
+    string result = "";
+    for (int i = 0; i < blocks.length(); i++)
+    {
+        if (blocks[i] == 32 || i == blocks.length() - 1)
+        {
+            if (i == blocks.length() - 1)
+                num = (num * 10) + (blocks[i] - '0');
+
+            uint64 M = decrypt(num, n, d);
+            string temp = "";
+            for (int j = 0; j < k; j++)
+            {
+                int code = (M % 100);
+                if (code > 25)
+                    throw invalid_argument("the key is not valid!!");
+                char c = (code + 65);
+                temp = c + temp;
+                M /= 100;
+            }
+            result += temp;
+            num = 0;
+            continue;
+        }
+        num = (num * 10) + (blocks[i] - '0');
+    }
+
+    return result;
 }
 
 int main()
 {
 
-    cout << encrypt_text("stop!", 2537, 13);
+    assert(encrypt_text("STOP", 2537, 13) == "2081 2182");
+assert(encrypt_text("Stop!", 2537, 13) == "2081 2182");
+assert(encrypt_text("abc", 2537, 13) == "0001 0027"); // padded to ABCX
+assert(decrypt_text("0981 0461", 2537, 937) == "HELP");
+assert(decrypt_text(encrypt_text("DISCRETE", 2537, 13), 2537, 937) == "DISCRETE");
 }
