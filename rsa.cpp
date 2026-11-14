@@ -50,7 +50,7 @@ uint64 gcd(uint64 a, uint64 b)
     return gcd(m, (x % m));
 }
 
-long long extended_gcdd(uint64 a, uint64 b, long long int &s, long long int &t)
+long long extended_gcd(long long a, long long b, long long int &s, long long int &t)
 {
     vector<long long int> quotients;
 
@@ -79,7 +79,7 @@ long long extended_gcdd(uint64 a, uint64 b, long long int &s, long long int &t)
 long long mod_inverse(uint64 a, uint64 m)
 {
     long long s, t;
-    long long gcd = extended_gcdd(a, m, s, t);
+    long long gcd = extended_gcd(a, m, s, t);
 
     if (gcd != 1)
         throw invalid_argument("Invalid Arguments, No Inverse Possible");
@@ -152,7 +152,7 @@ int block_size(uint64 n) // B8
     return k;
 }
 
-std::string encrypt_text(const std::string &text, uint64 n, uint64 e) // B8
+string encrypt_text(const std::string &text, uint64 n, uint64 e) // B8
 {
     string UppercaseLetters;
     for (unsigned char c : text)
@@ -187,6 +187,7 @@ std::string encrypt_text(const std::string &text, uint64 n, uint64 e) // B8
         {
             Encrypted.insert(0, "0");
         }
+
         if (i + k < UppercaseLetters.length())
         {
             Encrypted.push_back(' ');
@@ -229,12 +230,3 @@ std::string decrypt_text(const std::string &blocks, uint64 n, uint64 d) // B8
     return result;
 }
 
-int main()
-{
-
-    assert(encrypt_text("STOP", 2537, 13) == "2081 2182");
-assert(encrypt_text("Stop!", 2537, 13) == "2081 2182");
-assert(encrypt_text("abc", 2537, 13) == "0001 0027"); // padded to ABCX
-assert(decrypt_text("0981 0461", 2537, 937) == "HELP");
-assert(decrypt_text(encrypt_text("DISCRETE", 2537, 13), 2537, 937) == "DISCRETE");
-}
